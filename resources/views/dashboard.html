@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Seu espaço DropZone para organizar e compartilhar arquivos.">
+    <meta name="theme-color" content="#203b35">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <title>Meu espaço — DropZone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    {{ vite("resources/css/app.css") }}
+</head>
+<body class="dashboard-page">
+    <a class="skip-link" href="#dashboard-content">Pular para o conteúdo</a>
+    <div class="dashboard-shell">
+        <aside class="dashboard-sidebar">
+            <a class="brand dashboard-brand" href="/" aria-label="DropZone, página inicial">
+                <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span>Drop<span class="brand-accent">Zone</span></span>
+            </a>
+            <p class="dashboard-nav-label">ESPAÇO PESSOAL</p>
+            <nav class="dashboard-nav" aria-label="Menu do espaço">
+                <a class="dashboard-nav-link is-active" href="/dashboard" aria-current="page"><span aria-hidden="true">▦</span> Visão geral</a>
+                <a class="dashboard-nav-link" href="#arquivos"><span aria-hidden="true">▤</span> Meus arquivos</a>
+                <a class="dashboard-nav-link" href="#compartilhados"><span aria-hidden="true">↗</span> Compartilhados</a>
+            </nav>
+            <div class="dashboard-sidebar-bottom" id="conta">
+                <div class="dashboard-storage-mini">
+                    <div class="storage-mini-heading"><span>Seu espaço</span></div>
+                    <p>{{ total_size }} guardados no seu Google Drive</p>
+                </div>
+                <a class="dashboard-account" href="#conta">
+                    <span class="account-avatar" aria-hidden="true">{{ user_initials }}</span>
+                    <span class="account-copy"><strong>{{ user_name }}</strong><small>Minha conta</small></span>
+                    <span class="account-more" aria-hidden="true">···</span>
+                </a>
+                <form class="dashboard-logout" action="/logout" method="post">
+                    {{ csrf_field() }}
+                    <button type="submit"><span aria-hidden="true">↩</span> Sair</button>
+                </form>
+            </div>
+        </aside>
+
+        <main class="dashboard-main" id="dashboard-content">
+            <header class="dashboard-topbar">
+                <div class="dashboard-breadcrumb"><span>Meu espaço</span><span aria-hidden="true">/</span><strong>Visão geral</strong></div>
+                <a class="dashboard-help-link" href="/">Voltar ao site <span aria-hidden="true">↗</span></a>
+            </header>
+            <div class="dashboard-content">
+                {% if session("status") %}
+                <div class="dashboard-banner" role="status">{{ session("status") }}</div>
+                {% endif %}
+
+                <section class="dashboard-welcome">
+                    <div>
+                        <p class="eyebrow">SEU ESPAÇO, DO SEU JEITO</p>
+                        <h1>Olá, {{ user_name }}! <span aria-hidden="true">✦</span></h1>
+                        <p>Envie arquivos para o seu Drive e compartilhe com um link.</p>
+                    </div>
+                    <a class="dashboard-upload-button" href="#upload"><span aria-hidden="true">＋</span> Enviar arquivos</a>
+                </section>
+
+                <section class="dashboard-stats" aria-label="Resumo da conta">
+                    <article class="dashboard-stat-card">
+                        <div class="stat-icon stat-icon-lime" aria-hidden="true">▤</div>
+                        <div><p>Arquivos guardados</p><strong>{{ file_count }}</strong><small>no seu Google Drive</small></div>
+                    </article>
+                    <article class="dashboard-stat-card" id="compartilhados">
+                        <div class="stat-icon stat-icon-mint" aria-hidden="true">↗</div>
+                        <div><p>Links compartilhados</p><strong>{{ shared_count }}</strong><small>acessíveis por link público</small></div>
+                    </article>
+                    <article class="dashboard-stat-card">
+                        <div class="stat-icon stat-icon-lime" aria-hidden="true">⌁</div>
+                        <div><p>Espaço utilizado</p><strong>{{ total_size }}</strong><small>somando todos os arquivos</small></div>
+                    </article>
+                </section>
+
+                <section class="dashboard-quick-grid">
+                    <article class="dashboard-panel upload-panel" id="upload">
+                        <div class="panel-heading"><div><p class="eyebrow">COMECE POR AQUI</p><h2>Adicione seus arquivos</h2></div><span class="panel-heading-icon" aria-hidden="true">↑</span></div>
+                        {% if drive_connected %}
+                        <form class="upload-form" action="/files" method="post" enctype="multipart/form-data">
+                            {{ csrf_field() }}
+                            <label class="upload-file-field" for="file">
+                                <span class="upload-drop-icon" aria-hidden="true">↑</span>
+                                <strong>Escolha um arquivo</strong>
+                                <span id="file-name">Até 100 MB por arquivo</span>
+                                <input id="file" name="file" type="file" required>
+                            </label>
+                            {% if error("file") %}<small class="auth-field-error">{{ error("file") }}</small>{% endif %}
+                            <button class="dashboard-upload-button upload-submit" type="submit">Enviar para o Drive <span aria-hidden="true">↗</span></button>
+                        </form>
+                        {% else %}
+                        <div class="upload-locked">
+                            <p>Conecte seu Google Drive para começar a enviar arquivos.</p>
+                            <a class="dashboard-upload-button" href="/auth/google/redirect">Conectar Google Drive <span aria-hidden="true">↗</span></a>
+                        </div>
+                        {% endif %}
+                    </article>
+                    <article class="dashboard-panel storage-panel" id="drive">
+                        <div class="panel-heading"><div><p class="eyebrow">SEU ARMAZENAMENTO</p><h2>Google Drive</h2></div><span class="panel-heading-icon storage-panel-icon" aria-hidden="true">⌁</span></div>
+                        {% if drive_connected %}
+                        <div class="drive-status">
+                            <span class="drive-status-icon" aria-hidden="true">✓</span>
+                            <div><strong>Drive conectado</strong><small>{{ google_email|default("Conta Google") }}</small></div>
+                        </div>
+                        <p class="storage-panel-copy">Seus arquivos ficam no seu próprio Drive. O DropZone guarda apenas os links e metadados.</p>
+                        <form action="/drive/disconnect" method="post">
+                            {{ csrf_field() }}
+                            <button class="storage-manage-link drive-disconnect" type="submit">Desconectar conta <span aria-hidden="true">→</span></button>
+                        </form>
+                        {% else %}
+                        <p class="storage-panel-copy">Conecte sua conta Google e envie arquivos direto para o seu Drive, sem sair do DropZone.</p>
+                        <a class="dashboard-upload-button drive-connect" href="/auth/google/redirect">Conectar Google Drive <span aria-hidden="true">↗</span></a>
+                        {% endif %}
+                    </article>
+                </section>
+
+                <section class="dashboard-panel recent-panel" id="arquivos">
+                    <div class="recent-heading">
+                        <div><p class="eyebrow">SEU CONTEÚDO</p><h2>Arquivos recentes</h2></div>
+                        <span class="recent-count">{{ file_count }} arquivo{% if file_count != 1 %}s{% endif %}</span>
+                    </div>
+                    {% if files|length == 0 %}
+                    <div class="files-empty">
+                        <strong>Nenhum arquivo por aqui ainda</strong>
+                        <p>Envie o primeiro arquivo para vê-lo nesta lista.</p>
+                    </div>
+                    {% else %}
+                    <div class="file-table-wrap">
+                        <table class="file-table">
+                            <thead><tr><th scope="col">Nome</th><th scope="col">Tamanho</th><th scope="col">Compartilhamento</th><th scope="col"><span class="sr-only">Ações</span></th></tr></thead>
+                            <tbody>
+                                {% for file in files %}
+                                <tr>
+                                    <td>
+                                        <span class="file-type {{ file.badge_class }}" aria-hidden="true">{{ file.badge }}</span>
+                                        <span class="file-name"><strong>{{ file.name }}</strong><small>{{ file.created_at|date("%d/%m/%Y") }}</small></span>
+                                    </td>
+                                    <td>{{ file.size }}</td>
+                                    <td>
+                                        {% if file.share_url %}
+                                        <div class="file-share">
+                                            <a class="file-share-link" href="{{ file.share_url }}" target="_blank" rel="noopener">Link público</a>
+                                            <button class="file-action file-copy" type="button" data-copy="{{ file.share_url }}" aria-label="Copiar link de {{ file.name }}" title="Copiar link">⧉</button>
+                                        </div>
+                                        {% else %}
+                                        <form action="/files/{{ file.id }}/share" method="post">
+                                            {{ csrf_field() }}
+                                            <button class="file-action file-action-text" type="submit">Compartilhar</button>
+                                        </form>
+                                        {% endif %}
+                                    </td>
+                                    <td class="file-row-actions">
+                                        {% if file.drive_link %}
+                                        <a class="file-action" href="{{ file.drive_link }}" target="_blank" rel="noopener" aria-label="Abrir {{ file.name }} no Drive" title="Abrir no Drive">↗</a>
+                                        {% endif %}
+                                        <form action="/files/{{ file.id }}/delete" method="post">
+                                            {{ csrf_field() }}
+                                            <button class="file-action file-delete" type="submit" aria-label="Excluir {{ file.name }}" title="Excluir">×</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% endif %}
+                </section>
+                <footer class="dashboard-footer">© {{ current_year|default(2026) }} DropZone <span>·</span> Seus arquivos, com mais leveza.</footer>
+            </div>
+        </main>
+    </div>
+
+    {{ vite("resources/js/dashboard.js") }}
+</body>
+</html>

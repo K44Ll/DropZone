@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acesse sua conta DropZone para organizar e compartilhar seus arquivos.">
+    <meta name="theme-color" content="#203b35">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <title>{% block title %}DropZone{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    {{ vite("resources/css/app.css") }}
+</head>
+<body class="auth-page">
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+    <main class="auth-shell" id="main-content">
+        <aside class="auth-aside">
+            <a class="brand auth-brand" href="/" aria-label="DropZone, página inicial">
+                <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span>Drop<span class="brand-accent">Zone</span></span>
+            </a>
+            <div class="auth-aside-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> SEUS ARQUIVOS, EM BOAS MÃOS</p>
+                <h1>Mais espaço<br>para o que<br><em>importa.</em></h1>
+                <p>Guarde, organize e compartilhe seus arquivos em um só lugar, com simplicidade.</p>
+            </div>
+            <div class="auth-aside-note"><span class="auth-note-icon" aria-hidden="true">✓</span><span><strong>Seu espaço digital</strong><small>pronto para acompanhar você</small></span></div>
+            <span class="auth-aside-glow" aria-hidden="true"></span>
+        </aside>
+        <section class="auth-content">
+            {% if session("status") %}
+            <div class="auth-banner" role="status">{{ session("status") }}</div>
+            {% endif %}
+            <div class="auth-mobile-brand">
+                <a class="brand" href="/" aria-label="DropZone, página inicial">
+                    <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span>Drop<span class="brand-accent">Zone</span></span>
+                </a>
+            </div>
+            {% block content %}{% endblock %}
+            <p class="auth-footer">© {{ current_year|default(2026) }} DropZone <span aria-hidden="true">·</span> Feito para compartilhar sem complicação.</p>
+        </section>
+    </main>
+</body>
+</html>

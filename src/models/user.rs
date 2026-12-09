@@ -1,4 +1,6 @@
+use laravel::auth::social::Token;
 use laravel::auth::{Authenticatable, RememberToken};
+use laravel::crypt::Encrypted;
 use laravel::hash::PasswordHash;
 use laravel::model::{Faker, IntoCreate, create, factory, model};
 use laravel::time::Timestamp;
@@ -16,6 +18,9 @@ pub struct User {
     pub remember_token: Option<RememberToken>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
+    pub google_email: Option<String>,
+    #[serde(skip)]
+    pub google_token: Option<Encrypted<Token>>,
 }
 
 #[factory(User)]
@@ -33,5 +38,11 @@ impl UserFactory {
 
     pub fn unverified(self) -> Self {
         self.state(|user, _| user.email_verified_at(None::<Timestamp>))
+    }
+}
+
+impl From<&User> for laravel::mail::Address {
+    fn from(user: &User) -> Self {
+        Self::new(user.email.clone())
     }
 }

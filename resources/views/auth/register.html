@@ -1,0 +1,40 @@
+{% extends "layouts/auth.html" %}
+
+{% block title %}Criar conta — DropZone{% endblock %}
+
+{% block content %}
+<div class="auth-card-wrap">
+    <a class="auth-back-link" href="/" aria-label="Voltar para a página inicial"><span aria-hidden="true">←</span> Início</a>
+    <div class="auth-card auth-card-register">
+        <div class="auth-heading">
+            <p class="eyebrow">SEU ESPAÇO COMEÇA AQUI</p>
+            <h2>Crie sua conta</h2>
+            <p>É rápido e gratuito. Seus arquivos ficam a um passo de distância.</p>
+        </div>
+        <form class="auth-form" action="/register" method="post">
+            {{ csrf_field() }}
+            <label class="auth-field" for="name">
+                <span>Nome</span>
+                <input id="name" name="name" type="text" value="{{ old('name', '') }}" placeholder="Como podemos chamar você?" autocomplete="name" required>
+                {% if error('name') %}<small class="auth-field-error">{{ error('name') }}</small>{% endif %}
+            </label>
+            <label class="auth-field" for="email">
+                <span>E-mail</span>
+                <input id="email" name="email" type="email" value="{{ old('email', '') }}" placeholder="voce@exemplo.com" autocomplete="email" required>
+                {% if error('email') %}<small class="auth-field-error">{{ error('email') }}</small>{% endif %}
+            </label>
+            <label class="auth-field" for="password">
+                <span>Senha</span>
+                <input id="password" name="password" type="password" placeholder="Crie uma senha" autocomplete="new-password" minlength="8" required>
+                {% if error('password') %}<small class="auth-field-error">{{ error('password') }}</small>{% else %}<small>Pelo menos 8 caracteres.</small>{% endif %}
+            </label>
+            <label class="auth-field" for="password_confirmation">
+                <span>Confirme sua senha</span>
+                <input id="password_confirmation" name="password_confirmation" type="password" placeholder="Digite sua senha novamente" autocomplete="new-password" minlength="8" required>
+            </label>
+            <button class="auth-submit" type="submit">Criar minha conta <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="auth-switch">Já tem uma conta? <a href="/login">Entrar</a></p>
+    </div>
+</div>
+{% endblock %}

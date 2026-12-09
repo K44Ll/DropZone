@@ -1,0 +1,22 @@
+{% extends "layouts/auth.html" %}
+
+{% block title %}{{ name }} — DropZone{% endblock %}
+
+{% block content %}
+<div class="auth-card-wrap">
+    <a class="auth-back-link" href="/" aria-label="Conhecer o DropZone"><span aria-hidden="true">←</span> Conheça o DropZone</a>
+    <div class="auth-card share-card">
+        <div class="auth-heading">
+            <p class="eyebrow">ARQUIVO COMPARTILHADO</p>
+            <h2>{{ name }}</h2>
+            <p>{{ size }}{% if shared_at %} <span aria-hidden="true">·</span> compartilhado em {{ shared_at|date("%d/%m/%Y") }}{% endif %}</p>
+        </div>
+        {% if link %}
+        <a class="auth-submit" href="{{ link }}" target="_blank" rel="noopener">Abrir no Google Drive <span aria-hidden="true">↗</span></a>
+        {% else %}
+        <p class="share-unavailable">O link deste arquivo não está mais disponível.</p>
+        {% endif %}
+        <p class="auth-switch">Compartilhado por alguém usando o <a href="/">DropZone</a>.</p>
+    </div>
+</div>
+{% endblock %}

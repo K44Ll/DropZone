@@ -4,11 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="DropZone — envie, organize e compartilhe seus arquivos com simplicidade.">
+    <meta name="theme-color" content="#203b35">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DropZone">
+    <meta property="og:title" content="DropZone — seus arquivos, do seu jeito">
+    <meta property="og:description" content="Um espaço simples e seguro para enviar, organizar e compartilhar tudo o que importa para você.">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
     <title>{% block title %}DropZone{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/resources/css/app.css">
+    {{ vite("resources/css/app.css") }}
     {% block head %}{% endblock %}
 </head>
 <body class="page-shell">
@@ -48,6 +57,6 @@
         </div>
     </footer>
 
-    <script type="module" src="/resources/js/landing.js"></script>
+    {{ vite("resources/js/landing.js") }}
 </body>
 </html>
