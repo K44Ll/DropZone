@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DropZone — envie, organize e compartilhe seus arquivos com simplicidade.">
+    <title>{% block title %}DropZone{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/resources/css/app.css">
+    {% block head %}{% endblock %}
+</head>
+<body class="page-shell">
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+    <header class="site-header">
+        <nav class="nav-wrap" aria-label="Navegação principal">
+            <a class="brand" href="/" aria-label="DropZone, página inicial">
+                <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span>Drop<span class="brand-accent">Zone</span></span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
+                <span></span><span></span><span></span>
+                <span class="sr-only">Abrir menu</span>
+            </button>
+
+            <div class="nav-menu" id="main-menu">
+                <a href="#como-funciona">Como funciona</a>
+                <a href="#recursos">Recursos</a>
+                <a href="#seguranca">Segurança</a>
+                <a class="button button-small button-ghost" href="/login">Entrar</a>
+                <a class="button button-small button-primary" href="/register">Criar conta <span aria-hidden="true">↗</span></a>
+            </div>
+        </nav>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="site-footer">
+        <div class="footer-wrap">
+            <a class="brand" href="/" aria-label="DropZone, página inicial">
+                <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span>Drop<span class="brand-accent">Zone</span></span>
+            </a>
+            <p>Feito para compartilhar sem complicação.</p>
+            <span class="footer-copy">© {{ current_year|default(2026) }} DropZone</span>
+        </div>
+    </footer>
+
+    <script type="module" src="/resources/js/landing.js"></script>
+</body>
+</html>

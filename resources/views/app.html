@@ -1,0 +1,61 @@
+{% extends "layouts/headers.html" %}
+
+{% block title %}DropZone — seus arquivos, do seu jeito{% endblock %}
+
+{% block content %}
+<main id="main-content">
+    <section class="hero section-wrap">
+        <div class="hero-copy reveal">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Compartilhe com mais leveza</p>
+            <h1>Seus arquivos,<br><em>do seu jeito.</em></h1>
+            <p class="hero-description">Um espaço simples e seguro para enviar, organizar e compartilhar tudo o que importa para você.</p>
+            <div class="hero-actions">
+                <a class="button button-primary button-large" href="#upload">Começar agora <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="#como-funciona">Veja como funciona <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="trust-row" aria-label="Benefícios do DropZone">
+                <span><strong>10 GB</strong> grátis</span>
+                <span class="trust-divider" aria-hidden="true"></span>
+                <span><strong>Criptografia</strong> ponta a ponta</span>
+            </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay">
+            <div class="orb orb-one"></div>
+            <div class="orb orb-two"></div>
+            <div class="upload-card" id="upload">
+                <div class="upload-card-top"><span class="mini-label">NOVO ENVIO</span><span class="status-dot">● Online</span></div>
+                <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Selecionar arquivos para enviar">
+                    <div class="upload-icon" aria-hidden="true"><span>↑</span></div>
+                    <h2>Solte seus arquivos aqui</h2>
+                    <p>ou <label for="file-input">selecione no seu dispositivo</label></p>
+                    <input id="file-input" type="file" multiple hidden>
+                </div>
+                <div class="upload-meta"><span>Até 2 GB por arquivo</span><span>•</span><span>Todos os formatos</span></div>
+                <div class="file-list" id="file-list" aria-live="polite"></div>
+            </div>
+            <div class="float-card float-card-share"><span class="float-icon share-icon" aria-hidden="true">↗</span><span><strong>Link pronto</strong><small>compartilhe em segundos</small></span></div>
+            <div class="float-card float-card-safe"><span class="float-icon lock-icon" aria-hidden="true">✓</span><span><strong>100% seguro</strong><small>seus dados protegidos</small></span></div>
+        </div>
+    </section>
+
+    <section class="logo-strip section-wrap" aria-label="Tipos de arquivo suportados">
+        <span>PARA TODOS OS SEUS MOMENTOS</span>
+        <div><b>PDF</b><b>JPG</b><b>MP4</b><b>ZIP</b><b>DOCX</b></div>
+    </section>
+
+    <section class="features section-wrap" id="recursos">
+        <div class="section-heading reveal"><p class="eyebrow">POR QUE DROPZONE</p><h2>Menos etapas.<br><em>Mais possibilidades.</em></h2></div>
+        <div class="feature-grid">
+            <article class="feature-card feature-card-dark reveal"><span class="feature-number">01</span><div class="feature-icon" aria-hidden="true">↗</div><h3>Envie em segundos</h3><p>Arraste, solte e pronto. Uma experiência feita para não atrapalhar seu ritmo.</p><a href="#upload" class="card-link">Fazer um envio <span aria-hidden="true">→</span></a></article>
+            <article class="feature-card reveal"><span class="feature-number">02</span><div class="feature-icon feature-icon-soft" aria-hidden="true">⌁</div><h3>Organize com clareza</h3><p>Encontre seus arquivos com facilidade, separados por pastas e projetos.</p><a href="#como-funciona" class="card-link">Conhecer recursos <span aria-hidden="true">→</span></a></article>
+            <article class="feature-card reveal"><span class="feature-number">03</span><div class="feature-icon feature-icon-soft" aria-hidden="true">✓</div><h3>Compartilhe tranquilo</h3><p>Links seguros, controle sobre o acesso e a tranquilidade que você merece.</p><a href="#seguranca" class="card-link">Ver nossa segurança <span aria-hidden="true">→</span></a></article>
+        </div>
+    </section>
+
+    <section class="closing-cta section-wrap" id="como-funciona">
+        <div><p class="eyebrow">PRONTO PARA COMEÇAR?</p><h2>Seu próximo arquivo<br><em>começa aqui.</em></h2></div>
+        <a class="button button-light button-large" href="/register">Criar minha conta <span aria-hidden="true">↗</span></a>
+    </section>
+</main>
+{% endblock %}
